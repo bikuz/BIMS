@@ -1,0 +1,42 @@
+﻿@model IEnumerable<AMS.Models.ArchiveImage>
+
+
+@foreach (var item in Model)
+{
+    var path = Url.Content("~/Content/Asset/Docs/") + item.ArchiveID + "/"+ item.Filename ;
+    var thumb= Url.Content("~/Content/icons/pdf.png");
+
+    var ext = Path.GetExtension(item.Filename);
+    if (ext != ".pdf")
+    {
+        thumb = Url.Content("~/Content/Asset/Docs/") + item.ArchiveID + "/Thumbnail/sml_" + item.Filename;
+        <div id="frame-@item.ArchiveImageID" style="display:inline-block;">
+            <div id="photo-item-@item.ArchiveImageID" class="photoPreview image" data-sourcepath="@path"   style="background-size:@item.PreviewScale%;background-image:url(@thumb);margin-bottom:-6px">
+                @*<img src="@path@item.Filename" style="display:none" />*@
+                <span data-PhotoID="@item.ArchiveImageID" class="glyphicon glyphicon-remove photo-remove"></span>
+                <div class="photoTitle-hover"><span>Click to Enlarge</span></div>
+
+            </div>
+            <div class="docFilename" style="width:206px;border:1px solid #ccc;padding:6px;margin-bottom:6px;overflow:hidden;overflow-wrap:anywhere;">@item.Filename</div>
+        </div>
+    }
+    else
+    {
+
+
+        <div id="frame-@item.ArchiveImageID" style="display:inline-block;">
+            
+            <div id="photo-item-@item.ArchiveImageID" class="photoPreview pdf" data-sourcepath="@path" style="background-size:@item.PreviewScale%;background-image:url(@thumb);margin-bottom:-6px">
+                <span data-PhotoID="@item.ArchiveImageID" class="glyphicon glyphicon-remove photo-remove"></span>
+                <div class="photoTitle-hover"><span>Click to Enlarge</span></div>
+
+            </div>
+             
+            <div class="docFilename" style="width:206px;border:1px solid #ccc;padding:6px;margin-bottom:6px;overflow:hidden;overflow-wrap:anywhere;">@item.Filename</div>
+        </div>
+    }
+
+
+}
+
+

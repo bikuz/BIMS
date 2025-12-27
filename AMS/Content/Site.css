@@ -1,0 +1,134 @@
+﻿@import url('https://fonts.googleapis.com/css?family=Montserrat|Oswald');
+body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+
+.image-wrap {
+    position: relative;
+    width:calc(100% + 30px);
+    /*height: 100vh;*/
+    height: calc(100vh - 50px);
+    overflow-x: hidden;
+    margin-left:-15px;
+    margin-right:-15px;
+}
+
+.banner-content {
+    position: absolute;
+    z-index: 999;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    text-align: center;
+    font-size: 1.5em;
+    color: #fff;
+    line-height: 1.5;
+}
+
+.img-content img {
+    width: 100%;
+    height: calc(100vh - 50px);
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #333;
+    opacity: .8;
+    z-index: 999;
+    height: 100%;
+}
+
+
+.filter-context-menu {
+    position: absolute;
+    right: 10px;
+    top: 38px;
+    width: 250px;
+    opacity: 0;
+    background-color: white;
+    padding: 0;
+    z-index: 10;
+    font-size: 12px;
+    transition: 0.5s all;
+    overflow: hidden;
+    height: 0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+    .filter-context-menu.active {
+        height: auto; /*200px;*/
+        padding: 10px;
+        opacity: 1;
+    }
+
+    .filter-context-menu .form-control {
+        font-size: 12px;
+        padding: 4px;
+        height: 30px;
+    }
+
+
+.photoPreview {
+    border: 1px solid #ccc;
+    background-color: gainsboro;
+    width: 206px;
+    height: 206px;
+    background-position: center top;
+    background-repeat: no-repeat;
+    margin: 0 5px 5px 0;
+    display: inline-block;
+    position: relative;
+    padding: 0;
+    cursor: pointer;
+}
+
+    .photoPreview .photoTitle-hover {
+        display: none;
+    }
+
+    .photoPreview .photoTitle, .photoPreview .photoTitle-hover {
+        color: white;
+        width: 100%;
+        padding: 3px;
+        font-size: 12px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background-color: rgba(0,0,0,0.5);
+    }
+
+    .photoPreview .photo-remove {
+        display: none;
+        color: #D1242B;
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        cursor: pointer;
+    }
+
+    .photoPreview:hover .photo-remove, .photoPreview:hover .photoTitle-hover {
+        display: block;
+    }

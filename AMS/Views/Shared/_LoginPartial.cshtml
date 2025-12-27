@@ -1,0 +1,95 @@
+﻿
+@using jdx.UserActionSecurity;
+
+<style>
+    #usermenu {
+        margin: 0;
+        list-style: none;
+        background-color: white;
+        position: absolute;
+        top: 55px;
+        right: 0;
+        text-align: left;
+        padding: 10px 0;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 4px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+        background-clip: padding-box;
+    }
+
+        #usermenu:before {
+            top: -10px;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+            border-color: transparent;
+            border-bottom-color: white;
+            border-width: 5px;
+            right: 10%;
+            margin-right: -10px;
+        }
+
+        #usermenu > li > a {
+            color: #333333 !important;
+            border-bottom: 1px solid #ccc;
+            display: block;
+            padding: 3px 20px;
+            clear: both;
+            font-weight: normal;
+            line-height: 1.428571429;
+            white-space: nowrap;
+        }
+
+        #usermenu > li:last-child > a {
+            border-bottom: none;
+        }
+
+        #usermenu > li > a:hover,
+        #usermenu > li > a:focus {
+            color: #ffffff !important;
+            text-decoration: none;
+            background-color: #428bca;
+        }
+
+    #logoutForm a {
+        color: #9d9d9d;
+        padding: 15px;
+        text-decoration: none;
+        display: block;
+        position: relative;
+        line-height: 20px;
+    }
+    #logoutForm a:hover{
+        color:white;
+    }
+</style>
+<ul class="nav navbar-nav navbar-right">
+
+    @if (Request.IsAuthenticated)
+    {
+
+        <li>
+            @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "pull-right", style = "display:inline-block;margin:0;" }))
+            {
+                @Html.AntiForgeryToken()
+                var us = User as jdx.UserActionSecurity.CustomPrincipal;
+
+                <a href="javascript:document.getElementById('logoutForm').submit()"><span style="margin-right:8px;">@us.FirstName</span><span class="glyphicon glyphicon-log-out" style="margin-right:4px;"></span><span>Log off</span></a>
+            }
+        </li>
+
+
+    }
+    else
+    {
+        <li><a href="@Url.Action("Login", "Account")"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+
+    }
+
+</ul>
+
+
+

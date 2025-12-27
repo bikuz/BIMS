@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+
+    <link href="@Url.Content("~/Content/bootstrap-overide.css")" rel="stylesheet" />
+
+    @RenderSection("styles", required: false)
+</head>
+
+@using jdx.UserActionSecurity;
+
+
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("BIMS", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Home", "Index", "Home")</li>
+
+                    @if (Html.ActionAuthorized("Index", "Archives"))
+                    {
+                        <li>@Html.ActionLink("Archive", "Index", "Archives", new { archiveType = 0, country = 0 }, null)</li>
+                    }
+
+                    @if (Html.ActionAuthorized("Index", "Archives"))
+                    {
+                        <li class="dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                Settings
+                                <span class="caret"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.ActionLink("Register New", "Register", "Account")</li>
+
+                                <hr style="margin:5px;" />
+
+                                <li>@Html.ActionLink("Archive Types", "Index", "ArchiveTypes")</li>
+                                <li>@Html.ActionLink("Country", "Index", "Countries")</li>
+
+                            </ul>
+                        </li>
+                    }
+
+
+
+                    </ul>
+
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid body-content">
+        @RenderBody()
+
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

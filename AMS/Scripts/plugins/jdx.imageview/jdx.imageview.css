@@ -1,0 +1,111 @@
+﻿.zoomPlus, .zoomReset, .zoomMinus, .zoomReset:before {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-o-box-sizing: border-box;
+	-ms-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+.zoomPlus, .zoomReset, .zoomMinus {
+	width: 30px;
+	height: 30px;
+	position: absolute;
+	background-color: rgba(255, 255, 255, 0.9);
+	text-align: center;
+	cursor: pointer;
+}
+
+	.zoomPlus:before, .zoomMinus:before {
+		color: #666666;
+		font-size: 24px;
+		line-height: 25px;
+	}
+
+.zoomPlus {
+	-webkit-border-radius: 3px 3px 0 0;
+	-moz-border-radius: 3px 3px 0 0;
+	-o-border-radius: 3px 3px 0 0;
+	-ms-border-radius: 3px 3px 0 0;
+	border-radius: 3px 3px 0 0;
+	border: 1px solid #A5A5A5;
+	top: 20px;
+	left: 20px;
+}
+
+	.zoomPlus:hover {
+		background-color: #d1dfeb;
+	}
+
+	.zoomPlus:before {
+		content: '+';
+	}
+
+.zoomReset {
+	border-left: 1px solid #A5A5A5;
+	border-right: 1px solid #A5A5A5;
+	border-bottom: 1px solid #A5A5A5;
+	top: 50px;
+	left: 20px;
+}
+
+	.zoomReset:hover {
+		background-color: #d1dfeb;
+	}
+
+	.zoomReset:before {
+		content: '';
+		display: block;
+		position: absolute;
+		top: 8px;
+		left: 7px;
+		width: 14px;
+		height: 14px;
+		border: 2px solid #666666;
+		-webkit-border-radius: 3px;
+		-moz-border-radius: 3px;
+		-o-border-radius: 3px;
+		-ms-border-radius: 3px;
+		border-radius: 3px;
+	}
+
+.zoomMinus {
+	-webkit-border-radius: 0 0 3px 3px;
+	-moz-border-radius: 0 0 3px 3px;
+	-o-border-radius: 0 0 3px 3px;
+	-ms-border-radius: 0 0 3px 3px;
+	border-radius: 0 0 3px 3px;
+	border-left: 1px solid #A5A5A5;
+	border-right: 1px solid #A5A5A5;
+	border-bottom: 1px solid #A5A5A5;
+	top: 80px;
+	left: 20px;
+}
+
+	.zoomMinus:hover {
+		background-color: #d1dfeb;
+	}
+
+	.zoomMinus:before {
+		content: '–';
+	}
+
+.btnClose-round {
+	background-color: rgba(255, 0, 0, 0.7);
+	border: 2px solid white;
+	border-radius: 15px;
+	width: 25px;
+	height: 25px;
+	position: absolute;
+	top: 10px;
+	right: 20px;
+	z-index: 9999;
+	background-image: url('../../../Content/icons/btn_close.png');
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 90%;
+	cursor: pointer;
+}
+
+	.btnClose-round:hover {
+		background-color: gray;
+	}

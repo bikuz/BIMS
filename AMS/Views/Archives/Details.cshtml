@@ -1,0 +1,225 @@
+﻿@model AMS.Models.Archive
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Archive Details</h2>
+
+<div>
+    <input type="hidden" id="archiveID" value="@Model.ArchiveID" />
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ArchiveType.Type)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ArchiveType.Type)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Country.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Country.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.File_No)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.File_No)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ArchiveDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ArchiveDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Keywords)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Keywords)
+        </dd>
+        <dt>&nbsp;</dt>
+        <dt>
+            @Html.ActionLink("Edit", "Edit", new { id = Model.ArchiveID }, new { @class = "btn btn-primary" })
+        </dt>
+    </dl>
+
+</div>
+<div class="clearfix"></div>
+<div>
+    <hr />
+    <h4>Archive Files</h4>
+
+    <div style="width:100%;min-height:300px;">
+        <div style="border-radius:3px; border:1px solid #ccc;width:100%;height:calc(100% - 40px);position:relative;">
+            <div style="width:100%;height:50px;border-bottom:1px solid #ccc;margin:0;padding:10px;">
+
+                <input type="file" id="photoFile" name="photoFile" multiple style="display:none;" accept="image/jpeg,image/gif,image/png,application/pdf" />
+                <label for="photoFile" class="btn btn-primary" style="float:left;margin-right:10px;">Upload Files</label>
+
+            </div>
+            <div id="photoGallery" style="width:100%;height:calc(100% - 60px);padding:10px;overflow:auto;min-height:230px;">
+                @Html.Partial("~/Views/ArchiveImage/_ImageItems.cshtml", Model.ArchiveImage)
+
+            </div>
+            <div id="loader" style="position:absolute;width:100%;height:calc(100% - 50px);left:0;top:50px;background-color:rgba(0,0,0,0.7);display:none;">
+                <img src="@Url.Content("~/Content/icons/loading.gif")" style="position:absolute;width:auto;height:200px;left:50%;top:50%;transform:translate(-50%,-50%);" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section styles{
+
+    <link href="@Url.Content("~/Scripts/plugins/jdx.imageview/jdx.imageview.css")" rel="stylesheet" />
+}
+@section scripts{
+
+    <script src="@Url.Content("~/Scripts/matchHeight.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jdx.imageview/jdx.imageview.js")"></script>
+
+    <script>
+        $(document).ready(function () {
+
+
+            $(".docFilename").matchHeight();
+
+            $('.image').each(function () {
+                var self = $(this);
+                self.imageView({
+                    scaleFactor: 2,
+                    limitFactor: 20,
+                    modelView: {
+                        imgUrl: self.attr('data-sourcepath'),
+                        width: "33%",
+                        height: "90%",
+                        title: ''//self.attr('data-source')
+                    },
+                    zoomWithinFrame: false,
+                    zoomButton: true
+                });
+            });
+
+
+            $('#photoFile').change(uploadPhotos);
+
+            function uploadPhotos(evt) {
+                var selectedPhotos = evt.target.files || evt.dataTransfer.files;
+                var formdata = new FormData();
+                for (var i = 0; i < selectedPhotos.length; i++) {
+                    formdata.append("uploadedPhotos", selectedPhotos[i]);
+                }
+                formdata.append('ArchiveID', $('#archiveID').val());
+
+                $('#loader').show();
+                $.ajax({
+                    url: '@Url.Action("Upload", "ArchiveImage")',  //Server script to process data
+                    type: 'POST',
+                    mimeType: "multipart/form-data",
+                    // Form data
+                    data: formdata,
+                    //Options to tell jQuery not to process data or worry about content-type.
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    //xhr: function () {  // Custom XMLHttpRequest
+                    //    var myXhr = $.ajaxSettings.xhr();
+                    //    //if (myXhr.upload) { // Check if upload property exists
+                    //    //    myXhr.upload.addEventListener('progress', progressHandlingFunction, false); // For handling the progress of the upload
+                    //    //}
+                    //    return myXhr;
+                    //},
+                    success: function (data) {
+                        data = JSON.parse(data);
+                        if (data.statusCode == 200) {
+                            $('#photoGallery').empty();
+                            $('#photoGallery').append(data.photo);
+                        }
+                        else {
+                            alert(data.status);
+                        }
+                        clearPhotoUpload();
+
+                        $('#loader').hide();
+                        $(".docFilename").matchHeight();
+                        $('.image').each(function () {
+                            var self = $(this);
+                            self.imageView({
+                                scaleFactor: 2,
+                                limitFactor: 20,
+                                modelView: {
+                                    imgUrl: self.attr('data-sourcepath'),
+                                    width: "33%",
+                                    height: "90%",
+                                    title: ''//self.attr('data-source')
+                                },
+                                zoomWithinFrame: false,
+                                zoomButton: true
+                            });
+                        });
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert("There was an error attempting to upload the file. (" + thrownError + ")");
+                    },
+                    complete: clearPhotoUpload
+                    
+                });
+            }
+
+            function clearPhotoUpload() {
+                $('#photoFile').val('');
+            }
+
+            $(document).on('click', '.photo-remove', function (e) {
+                e.stopPropagation();
+                if (confirm("Are you sure to delete this Photo?")) {
+                    var photoID = $(this).attr('data-PhotoID');
+                    $.post('@Url.Action("Delete","ArchiveImage")', { id: photoID }, function (data) {
+                        if (data.ID && data.ID != "") {
+                            $('#frame-' + data.ID).hide();//.fadeOut('slow');
+                            setTimeout(function () {
+                                $(".docFilename").matchHeight();
+                            }, 300);
+                        }
+                        else {
+                            alert("Unable to Delete");
+                            console.log(data.message);
+                        }
+
+                    })
+
+                    
+                }
+
+            });
+
+            $(document).on('click', '.pdf', function (e) {
+                e.stopPropagation();
+
+                window.open($(this).attr('data-sourcepath'), '_blank'); 
+            })
+        })
+
+    </script>
+
+}
